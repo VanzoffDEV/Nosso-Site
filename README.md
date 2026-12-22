@@ -91,7 +91,7 @@ Os resultados representam indicadores técnicos da página avaliada, sem estimat
 
 ## 👨‍💻 Minha atuação
 
-Como desenvolvedor Full Stack e cofundador da Agência Vanzoff, participei do desenvolvimento da plataforma institucional e da integração entre suas diferentes camadas.
+Atuei como desenvolvedor Full Stack no desenvolvimento da plataforma institucional da Agência Vanzoff, contribuindo para a implementação de interfaces, funcionalidades administrativas, APIs REST e integração entre as diferentes camadas da aplicação.
 
 As principais competências aplicadas no projeto incluem:
 
