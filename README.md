@@ -13,6 +13,8 @@ Plataforma institucional com gerenciamento de conteúdo, blog dinâmico e integr
 ![Full Stack](https://img.shields.io/badge/Projeto-Full%20Stack-facc15?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 <a href="https://agenciavanzoff.com.br/">
   <img src="https://img.shields.io/badge/Acessar%20aplicação-181717?style=for-the-badge&logo=googlechrome&logoColor=white"/>
@@ -49,6 +51,8 @@ A aplicação centraliza a apresentação institucional, os serviços oferecidos
 
 O sistema foi desenvolvido utilizando React e TypeScript no front-end, Java e Spring Boot no back-end, PostgreSQL para persistência de dados e Cloudinary para gerenciamento de imagens.
 
+Docker e Docker Compose foram utilizados para conteinerização do front-end, back-end e PostgreSQL, testes locais e deploy.
+
 Trata-se de um projeto empresarial publicado em produção, desenvolvido para atender a necessidades reais da agência.
 
 ---
@@ -73,6 +77,7 @@ Desenvolvimento de uma aplicação Full Stack composta por:
 - Integração com Cloudinary para armazenamento de imagens.
 - Canais de contato e integração com WhatsApp.
 - Hospedagem da aplicação em serviços de nuvem.
+- Conteinerização e padronização do ambiente de execução com Docker e Docker Compose.
 
 ### Resultado
 
@@ -102,6 +107,10 @@ As principais competências aplicadas no projeto incluem:
 - Persistência de dados utilizando PostgreSQL.
 - Integração com serviços externos de armazenamento.
 - Desenvolvimento de funcionalidades administrativas.
+- Criação e configuração de Dockerfiles.
+- Conteinerização do front-end React e back-end Spring Boot.
+- Configuração do PostgreSQL em contêiner e integração de serviços com Docker Compose.
+- Utilização de Docker para testes locais e deploy.
 - Versionamento de código com Git e GitHub.
 - Publicação e configuração da aplicação em nuvem.
 - Avaliação de qualidade web com Google Lighthouse.
@@ -173,9 +182,11 @@ As principais competências aplicadas no projeto incluem:
 
 ### Ferramentas e infraestrutura
 
-<img src="https://skillicons.dev/icons?i=git,github,vscode,vercel"/>
+<img src="https://skillicons.dev/icons?i=git,github,docker,vscode,vercel"/>
 
 - Git e GitHub — versionamento.
+- Docker — criação de imagens e execução de contêineres.
+- Docker Compose — configuração e execução de múltiplos serviços.
 - Vercel — hospedagem do front-end.
 - Render — hospedagem do back-end.
 - Neon.tech — banco de dados PostgreSQL em nuvem.
@@ -206,6 +217,47 @@ flowchart TD
     A <--> C
     C <--> I
 ```
+
+### 🐳 Ambiente conteinerizado
+
+O Docker e o Docker Compose foram utilizados para configurar e executar os serviços da aplicação em contêineres, contribuindo para a padronização do ambiente de desenvolvimento, testes locais e deploy.
+
+A representação abaixo demonstra conceitualmente a comunicação entre os serviços conteinerizados, distinta da arquitetura de hospedagem em nuvem apresentada anteriormente.
+
+```mermaid
+flowchart TD
+    U["Usuário / Administrador"]
+
+    subgraph DC["Docker Compose"]
+        F["Front-end<br/>React + TypeScript"]
+        B["Back-end<br/>Java + Spring Boot"]
+        P[("PostgreSQL")]
+
+        F <-->|API REST / JSON| B
+        B <--> P
+    end
+
+    U <--> F
+    B <--> C["Cloudinary"]
+```
+
+### Conteinerização
+
+| Serviço | Tecnologia | Responsabilidade |
+|---|---|---|
+| Front-end | React + TypeScript | Interface da aplicação |
+| Back-end | Java 17 + Spring Boot | API REST e regras de negócio |
+| Banco de dados | PostgreSQL | Persistência de dados |
+| Gerenciamento de serviços | Docker Compose | Configuração e execução dos contêineres |
+
+### Benefícios da utilização do Docker
+
+- Padronização do ambiente de execução.
+- Isolamento dos serviços da aplicação.
+- Facilidade na configuração do ambiente local.
+- Gerenciamento de múltiplos contêineres.
+- Reprodutibilidade do ambiente de desenvolvimento.
+- Suporte aos processos de testes e deploy.
 
 ### Fluxo de comunicação
 
@@ -344,15 +396,6 @@ O projeto mantém o front-end e o back-end em diretórios separados, permitindo 
 
 ## 💻 Execução local
 
-### Pré-requisitos
-
-- Git
-- Node.js e npm
-- Java JDK 17
-- Maven
-- Banco de dados PostgreSQL
-- Conta no Cloudinary
-
 ### 1. Clonar o repositório
 
 ```bash
@@ -360,7 +403,78 @@ git clone https://github.com/VanzoffDEV/Nosso-Site.git
 cd Nosso-Site
 ```
 
-### 2. Configurar o back-end
+### 🐳 Opção A — Execução com Docker
+
+#### Pré-requisitos
+
+- Git.
+- Docker.
+- Docker Compose.
+- Credenciais necessárias ao back-end.
+- Arquivos Dockerfile e Docker Compose do projeto.
+
+#### Configurar o ambiente
+
+Configure as variáveis de ambiente necessárias para a conexão com o banco de dados e integração com o Cloudinary.
+
+```env
+DB_URL=sua_url_de_conexao_postgresql
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
+
+CLOUDINARY_CLOUD_NAME=seu_cloud_name
+CLOUDINARY_API_KEY=sua_api_key
+CLOUDINARY_API_SECRET=seu_api_secret
+```
+
+#### Validar a configuração
+
+No diretório que contém o arquivo Compose, execute:
+
+```bash
+docker compose config --quiet
+```
+
+#### Construir e iniciar os contêineres
+
+```bash
+docker compose up --build -d
+```
+
+#### Verificar os serviços em execução
+
+```bash
+docker compose ps
+```
+
+#### Visualizar os logs
+
+```bash
+docker compose logs -f
+```
+
+#### Encerrar os contêineres
+
+```bash
+docker compose down
+```
+
+> Os comandos pressupõem que os Dockerfiles e o arquivo Compose estejam disponíveis. As portas, variáveis de ambiente e configurações devem ser verificadas nos respectivos arquivos do projeto.
+
+---
+
+### ⚙️ Opção B — Execução sem Docker
+
+#### Pré-requisitos
+
+- Git.
+- Node.js e npm.
+- Java JDK 17.
+- Maven.
+- Banco de dados PostgreSQL.
+- Conta no Cloudinary.
+
+#### 1. Configurar o back-end
 
 ```bash
 cd server
@@ -392,7 +506,7 @@ Inicie a aplicação:
 mvn spring-boot:run
 ```
 
-### 3. Configurar o front-end
+#### 2. Configurar o front-end
 
 Em outro terminal, a partir da raiz do repositório:
 
@@ -439,6 +553,8 @@ A implementação de consentimento e política de privacidade não representa, i
 
 ## ☁️ Infraestrutura
 
+### Hospedagem e serviços em nuvem
+
 | Serviço | Plataforma | Responsabilidade |
 |---|---|---|
 | Front-end | Vercel | Hospedagem da interface |
@@ -446,6 +562,17 @@ A implementação de consentimento e política de privacidade não representa, i
 | Banco de dados | Neon.tech | Persistência PostgreSQL |
 | Imagens | Cloudinary | Armazenamento de mídia |
 | Domínio | HostGator | Gerenciamento DNS |
+
+### Conteinerização e ambiente de execução
+
+| Ferramenta | Responsabilidade |
+|---|---|
+| Docker | Conteinerização da aplicação |
+| Dockerfile | Definição e construção das imagens |
+| Docker Compose | Gerenciamento dos serviços conteinerizados |
+| Git e GitHub | Controle de versão |
+
+Docker e Docker Compose também foram utilizados para testes locais, padronização do ambiente e deploy da aplicação.
 
 **Aplicação em produção:**
 
@@ -466,6 +593,13 @@ https://agenciavanzoff.com.br/
 - [x] Blog dinâmico.
 - [x] Painel administrativo.
 - [x] Interface de consentimento.
+- [x] Criação e configuração de Dockerfiles.
+- [x] Conteinerização do front-end React.
+- [x] Conteinerização do back-end Spring Boot.
+- [x] Configuração do PostgreSQL em contêiner.
+- [x] Integração dos serviços com Docker Compose.
+- [x] Testes locais utilizando Docker.
+- [x] Utilização de Docker para deploy.
 - [x] Publicação em produção.
 - [x] Auditoria de desempenho mobile.
 
@@ -491,9 +625,7 @@ https://agenciavanzoff.com.br/
 
 **Desenvolvedor Full Stack | Estudante de ADS**
 
-**Cofundador da Agência Vanzoff**
-
-Projeto desenvolvido para aplicar conhecimentos de engenharia de software e desenvolvimento Full Stack em um contexto empresarial real.
+Projeto desenvolvido para aplicar conhecimentos de engenharia de software, desenvolvimento Full Stack, integração de sistemas e conteinerização de aplicações em um contexto empresarial real.
 
 <a href="https://github.com/VanzoffDEV">
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
